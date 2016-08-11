@@ -281,16 +281,48 @@ gulp.task('watch', function() {
 gulp.task('default', ['connect', 'watch']);
 
 ```
+
+Modular Angular
+Now that we have set up our basic Gulp tasks, let’s take advantage of Node and Browserify and split our code. For example, a good thing to do at this point would be to split our MainController controller from the actual app.js file. Let’s do that.
+
+First create a controllers folder in the app directory. The create a MainController.js file in there which should look like this:
+
 ```javascript
-node -v
+module.exports = function($scope) {
+	$scope.message = 'Message!'
+}
 ```
+
+Compile sass with Gulp
+We have already installed our gulp-ruby-sass plugin so let’s use it. First let’s create a sass directory in the root of our project and then stick a sass file into it, like style.sass. Note that this would work with .scss files as well, but I like .sass better because it’s less cluttered.
+
+```
+$someColor: #bada55
+h1
+	color: $someColor
+```
+Then write a Gulp task:
+
 ```javascript
-node -v
+gulp.task('sass', function() {
+	return sass('sass/style.sass')
+		.pipe(gulp.dest('public/css'))
+})
 ```
+And edit the watch task so that it watches the sass file as well:
+
 ```javascript
-node -v
+gulp.task('watch', function() {
+	gulp.watch('app/**/*.js', ['browserify'])
+	// Watches for changes in style.sass and runs the sass task
+	gulp.watch('sass/style.sass', ['sass'])
+})
 ```
-```javascript
-node -v
+
+Now all you need to do is to actually link the style.css file that will be generated, into the <head> of the HTML file:
 ```
+<link rel="stylesheet" href="/css/style.css">
+```
+Now run gulp in terminal, make changes to your .sass file and observe.
+
 
