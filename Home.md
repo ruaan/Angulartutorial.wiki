@@ -40,3 +40,70 @@ Install Node
 
 
 [https://nodejs.org/en/](https://nodejs.org/en/)
+
+```javascript
+node -v
+```
+Create a project
+
+Now we will make an empty directory and create a package.json file
+
+```javascript
+mkdir tutorial && cd tutorial 
+npm init
+```
+If you are familiar with Node, npm init will fire a command line utility that will ask some information about your new app, like its name, version, license type, etc. Once done, it creates a package.json file in the root of the project directory, with all the details included. This file will also include a list of all the dependencies you will use in this project—either devDependencies, which are the ones your project will need for the development process, or/and dependencies, which are the ones needed by the the app to run, like jQuery or lodash for example.
+
+For now, let’s leave the package file as is, then
+
+Install Gulp
+Open Terminal and install the Gulp package
+
+```javascript
+npm install gulp --save-dev
+```
+
+After you install Gulp, you will find a new directory in your project called node_modules. This holds the source code of your installed packages. Of course, if you’re going to version control your app, you should add this folder to .gitignore, because you don’t want to push it to your repo (as this folder will be very big in file size). Then, whoever will clone your app can just run npm install, which will install every dependency in your package.json file and create a brand new node_packages folder for that specific working directory.
+
+Install some Gulp plugins
+Now let’s go ahead and install some Gulp plugins. We will start with gulp-connect which simply fires a static, localhost server that serves your app statically, since this is a front-end project anyways.
+
+```javascript
+npm install gulp-connect --save-dev
+npm install gulp-ruby-sass --save-dev
+```
+
+Create your first Gulp task
+Now let’s create a gulpfile.js in the root of our project directory and write the following JS code:
+
+```javascript
+var gulp = require('gulp')
+var sass = require('gulp-ruby-sass')
+var connect = require('gulp-connect')
+
+gulp.task('connect', function () {
+	connect.server({
+		root: 'public',
+		port: 4000
+	})
+})
+```
+Now let’s try if it works. Go ahead an create a public folder in the root of your project, then create an index.html file in it:
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>My App</title>
+</head>
+<body>
+	<h1>It works!</h1>
+</body>
+</html>
+```
+
+```javascript
+node -v
+```
+
