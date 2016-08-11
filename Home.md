@@ -102,7 +102,92 @@ Now let’s try if it works. Go ahead an create a public folder in the root of y
 </body>
 </html>
 ```
+```javascript
+gulp connect
+```
 
+Now that we have our basic local server setup, lets write some Angular code.
+
+Let’s start by adding an app/main.js file in the root directory of your project (inside an app directory)
+
+
+```javascript
+require('angular')
+
+var app = angular.module('app', [])
+
+app.controller('MainController', function($scope) {
+	$scope.message = 'Angular Works!'
+})
+```
+Install and create a Browserify task
+A few weeks ago, there was a Gulp plugin called gulp-browserify which used to do the job. Now it’s deprecated as it was considered redundant by Gulp. That’s because the Browserify module itself can be used alone in a Gulp task. Let’s see how.
+
+First install Browserify and vinyl-source-stream, which is a package that converts a Browserify stream into a stream that Gulp actually understands.
+
+```javascript
+npm install --save-dev browserify vinyl-source-stream 
+```
+Then require both of them in your gulpfile.js, which should look like this:
+
+```javascript
+var gulp = require('gulp')
+var sass = require('gulp-ruby-sass')
+var connect = require('gulp-connect')
+// requires browserify and vinyl-source-stream
+var browserify = require('browserify')
+var source = require('vinyl-source-stream')
+
+// Connect task
+gulp.task('connect', function () {
+	connect.server({
+		root: 'public',
+		port: 4000
+	})
+})
+```
+
+Now, it’s important to know that generally, most of your Gulp tasks will essentially do three things:
+
+1 - It grabs one or many files
+
+2 - It manipulates them
+
+3 - Saves them somewhere
+
+Obviously an exception has been made for the connect task which didn’t really manipulate any file so far. But that’s a rarity.
+
+Now let’s write a task that does the above three things: takes your app/app.js file, browserifies it and saves it to public/js/main.js to be then included in your HTML file.
+
+Append this code to your gulpfile.js:
+```javascript
+node -v
+```
+
+```javascript
+node -v
+```
+```javascript
+node -v
+```
+```javascript
+node -v
+```
+```javascript
+node -v
+```
+```javascript
+node -v
+```
+```javascript
+node -v
+```
+```javascript
+node -v
+```
+```javascript
+node -v
+```
 ```javascript
 node -v
 ```
