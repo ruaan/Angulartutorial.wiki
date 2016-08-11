@@ -161,23 +161,125 @@ Now let’s write a task that does the above three things: takes your app/app.js
 
 Append this code to your gulpfile.js:
 ```javascript
-node -v
+gulp.task('browserify', function() {
+	// Grabs the app.js file
+    return browserify('./app/app.js')
+    	// bundles it and creates a file called main.js
+        .bundle()
+        .pipe(source('main.js'))
+        // saves it the public/js/ directory
+        .pipe(gulp.dest('./public/js/'));
+})
 ```
 
+That’s it. Now before running this task we have to actually install the angular Node package, because we are including it in the first line of our app.js file. That’s cool because this way, all you need to do is:
+
 ```javascript
-node -v
+npm install --save angular
+```
+Now that you have angular installed as a dependency (note the --save option this time) we can go ahead and edit our public/index.html file to load our app.js file. Also we will need to refactor this file to have an ng-app="app" attribute and a controller that shows a message. Your index.html file should look like this:
+
+```
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+<head>
+	<meta charset="UTF-8">
+	<title>My App</title>
+	<script src="/js/main.js"></script>
+</head>
+<body>
+	<div ng-controller="MainController">
+		<h1></h1>
+	</div>
+</body>
+</html>
+```
+
+Now that our tasks are ready and the Angular dependency are installed, we can go ahead and run the browserify task:
+```javascript
+gulp browserify
+gulp connect
+```
+
+Gulp will log how long it took to do the task. When it’s done, you should find a main.js file inside of public/js.
+
+Now add <h1>{{message}}</h1> 
+
+to index.html
+
+```
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+<head>
+	<meta charset="UTF-8">
+	<title>My App</title>
+	<script src="js/main.js"></script>
+</head>
+<body>
+<div ng-controller="MainController">
+	<h1>{{message}}</h1>
+</div>
+</body>
+</html>
+```
+
+Developers are lazy by nature and running tasks manually whenever we make a change to our JS files is less than productive. So let’s add a function that fires the browserify task whenever a JS file is saved.
+
+Append this to your gulpfile.js:
+
+```javascript
+gulp.task('watch', function() {
+	gulp.watch('app/**/*.js', ['browserify'])
+})
+
+gulp.task('default', ['connect', 'watch'])
+```
+
+We’ve added two new tasks. The first one is a watch task which tells Gulp to watch every .js file in any subdirectory inside /app. Whenever a file is saved, the browserify task will run. To be more specific the gulp.watch() method takes two arguments. The first is a string with a file pattern, the second is an array of tasks to perform.
+
+The last task, default is a shortcut task. This tells Gulp that if we just run gulp in terminal, it should run the connect task—therefore start our localhost server—and run the watch task which will watch our files and eventually run their associated tasks. 
+
+Now on terminal:
+```javascript
+gulp
+```
+Add Live reload 
+```javascript
+npm install --save-dev gulp-livereload
 ```
 ```javascript
-node -v
-```
-```javascript
-node -v
-```
-```javascript
-node -v
-```
-```javascript
-node -v
+var gulp = require('gulp');
+var sass = require('gulp-ruby-sass');
+var connect = require('gulp-connect');
+// requires browserify and vinyl-source-stream
+var browserify = require('browserify');
+var source = require('vinyl-source-stream');
+livereload = require('gulp-livereload');
+
+gulp.task('connect', function () {
+    connect.server({
+        root: 'public',
+        port: 4000
+    })
+});
+
+gulp.task('browserify', function() {
+    // Grabs the app.js file
+    return browserify('./app/app.js')
+    // bundles it and creates a file called main.js
+        .bundle()
+        .pipe(source('main.js'))
+        // saves it the public/js/ directory
+        .pipe(gulp.dest('./public/js/'));
+});
+
+gulp.task('watch', function() {
+    livereload.listen();
+    gulp.watch('app/**/*.js', ['browserify'])
+});
+
+gulp.task('default', ['connect', 'watch']);
+
 ```
 ```javascript
 node -v
